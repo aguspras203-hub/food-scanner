@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hasil Scan Makanan</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🥗</div>
+            <h1>Hasil Analisis</h1>
+        </div>
+
+        <div class="card">
+            <img class="result-img" src="{{ image }}" alt="Foto makanan">
+
+            <div class="label">Terdeteksi</div>
+            <h2 class="food-name">{{ result.nama_makanan }}</h2>
+
+            <div class="stat">
+                <div class="stat-head">
+                    <span>🔥 Kalori</span>
+                    <span class="kcal">{{ result.kalori }} <small>kcal</small></span>
+                </div>
+                {% if result.kalori is number %}
+                {% set pct = ((result.kalori / 2000) * 100) | round | int %}
+                <div class="bar"><div style="width: {{ [pct, 100] | min }}%"></div></div>
+                <p class="hint">≈ {{ pct }}% dari kebutuhan harian 2000 kkal</p>
+                {% endif %}
+            </div>
+
+            <div class="stat">
+                <div class="stat-head"><span>💊 Vitamin</span></div>
+                <div class="chips">
+                    {% for v in result.vitamin.split(",") %}
+                    <span class="chip">Vit. {{ v.strip() }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <a class="btn" href="/">Scan Makanan Lain</a>
+        </div>
+        <p class="footer-note">Nilai gizi bersifat perkiraan per porsi.</p>
+    </div>
+</body>
+</html>
